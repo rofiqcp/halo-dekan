@@ -71,12 +71,8 @@ export default function StatisticsPage() {
                         <div className="flex justify-between items-center mb-8">
                             <h3 className="font-bold text-corporate-gray flex items-center gap-2">
                                 <PieChart className="w-5 h-5 text-corporate-teal" />
-                                Kategori Aduan
+                                Distribusi Kategori Aduan
                             </h3>
-                            <select className="text-xs bg-gray-50 border-none rounded-lg px-3 py-1 text-gray-500 outline-none">
-                                <option>Tahun 2024</option>
-                                <option>Tahun 2023</option>
-                            </select>
                         </div>
                         <div className="h-64 flex items-center justify-center bg-gray-50 rounded-2xl relative overflow-hidden">
                             <div className="absolute inset-0 flex items-center justify-center">
@@ -108,7 +104,7 @@ export default function StatisticsPage() {
                         <div className="flex justify-between items-center mb-8">
                             <h3 className="font-bold text-corporate-gray flex items-center gap-2">
                                 <TrendingUp className="w-5 h-5 text-corporate-blue" />
-                                Tren Bulanan
+                                Tren Aduan Bulanan
                             </h3>
                         </div>
                         <div className="h-64 flex items-end justify-between px-4 bg-gray-50 rounded-2xl pt-8">
@@ -122,37 +118,90 @@ export default function StatisticsPage() {
                     </div>
                 </div>
 
+                {/* Statistik Detail */}
+                <div className="mt-16">
+                    <div className="text-center mb-10">
+                        <h2 className="text-3xl font-bold text-corporate-gray">Statistik Detail</h2>
+                        <p className="text-gray-600">Analisis mendalam performa sistem</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div className="bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-sm">
+                            <h3 className="font-bold text-corporate-gray mb-6">Metrik Performa</h3>
+                            <div className="space-y-4">
+                                {[
+                                    { label: "Tingkat Penyelesaian", value: "13.3%" },
+                                    { label: "Response Time < 24h", value: "100%" },
+                                    { label: "Penyelesaian < 7 hari", value: "42.1%" },
+                                ].map((metric, i) => (
+                                    <div key={i} className="flex items-center justify-between bg-gray-50 rounded-xl px-4 py-3">
+                                        <span className="text-sm text-gray-600">{metric.label}</span>
+                                        <span className="font-bold text-corporate-blue">{metric.value}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-sm">
+                            <h3 className="font-bold text-corporate-gray mb-6">Ringkasan Bulan Ini</h3>
+                            <div className="space-y-4">
+                                {[
+                                    { label: "Aduan Masuk", value: "0", sub: "February 2026" },
+                                    { label: "Diselesaikan Bulan ini", value: "0", sub: "" },
+                                    { label: "Dalam Proses Saat ini", value: "124", sub: "" },
+                                    { label: "Rata-rata Penyelesaian", value: "0", sub: "Hari kerja" },
+                                ].map((metric, i) => (
+                                    <div key={i} className="flex items-center justify-between bg-gray-50 rounded-xl px-4 py-3">
+                                        <div>
+                                            <div className="text-sm text-gray-600">{metric.label}</div>
+                                            {metric.sub ? <div className="text-xs text-gray-400">{metric.sub}</div> : null}
+                                        </div>
+                                        <span className="font-bold text-corporate-blue">{metric.value}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 {/* Recent Activity Table */}
                 <div className="mt-16 bg-white rounded-[2.5rem] border border-gray-100 shadow-sm overflow-hidden">
                     <div className="p-8 border-b border-gray-50">
                         <h3 className="font-bold text-corporate-gray">Laporan Terbaru</h3>
+                        <p className="text-sm text-gray-500 mt-1">Status aduan yang telah diselesaikan (anonymized)</p>
                     </div>
                     <div className="overflow-x-auto">
                         <table className="w-full text-left">
                             <thead>
                                 <tr className="bg-gray-50 text-[10px] uppercase font-bold text-gray-400 tracking-widest leading-none">
-                                    <th className="px-8 py-5">No. Tiket</th>
                                     <th className="px-8 py-5">Kategori</th>
-                                    <th className="px-8 py-5">Tanggal</th>
                                     <th className="px-8 py-5">Status</th>
+                                    <th className="px-8 py-5">Tanggal</th>
+                                    <th className="px-8 py-5">Durasi</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-50 text-sm">
                                 {[
-                                    { id: "SV-1024", cat: "Sarana Prasarana", date: "24 Jun 2024", status: "Selesai", sColor: "text-emerald-500 bg-emerald-50" },
-                                    { id: "SV-1025", cat: "Layanan Akademik", date: "25 Jun 2024", status: "Diproses", sColor: "text-amber-600 bg-amber-50" },
-                                    { id: "SV-1026", cat: "Kemahasiswaan", date: "26 Jun 2024", status: "Open", sColor: "text-blue-500 bg-blue-50" },
-                                    { id: "SV-1027", cat: "Fasilitas Kampus", date: "27 Jun 2024", status: "Selesai", sColor: "text-emerald-500 bg-emerald-50" },
+                                    { cat: "Non Akademik", status: "Proses", date: "27 Jan 2026", durasi: "-", sColor: "text-amber-600 bg-amber-50" },
+                                    { cat: "Akademik", status: "Selesai", date: "19 Jan 2026", durasi: "0h", sColor: "text-emerald-500 bg-emerald-50" },
+                                    { cat: "Akademik", status: "Diteruskan", date: "16 Jan 2026", durasi: "-", sColor: "text-blue-500 bg-blue-50" },
+                                    { cat: "Akademik", status: "Diteruskan", date: "07 Jan 2026", durasi: "-", sColor: "text-blue-500 bg-blue-50" },
+                                    { cat: "Akademik", status: "Diteruskan", date: "07 Jan 2026", durasi: "-", sColor: "text-blue-500 bg-blue-50" },
+                                    { cat: "Akademik", status: "Diteruskan", date: "06 Jan 2026", durasi: "-", sColor: "text-blue-500 bg-blue-50" },
+                                    { cat: "Non Akademik", status: "Selesai", date: "02 Jan 2026", durasi: "0h", sColor: "text-emerald-500 bg-emerald-50" },
+                                    { cat: "Akademik", status: "Diteruskan", date: "31 Dec 2025", durasi: "-", sColor: "text-blue-500 bg-blue-50" },
+                                    { cat: "Non Akademik", status: "Selesai", date: "31 Dec 2025", durasi: "0h", sColor: "text-emerald-500 bg-emerald-50" },
+                                    { cat: "Non Akademik", status: "Proses", date: "31 Dec 2025", durasi: "-", sColor: "text-amber-600 bg-amber-50" },
                                 ].map((row, i) => (
                                     <tr key={i} className="hover:bg-gray-50 transition-colors">
-                                        <td className="px-8 py-5 font-bold text-corporate-blue">{row.id}</td>
                                         <td className="px-8 py-5 text-gray-600">{row.cat}</td>
-                                        <td className="px-8 py-5 text-gray-400">{row.date}</td>
                                         <td className="px-8 py-5">
                                             <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${row.sColor}`}>
                                                 {row.status}
                                             </span>
                                         </td>
+                                        <td className="px-8 py-5 text-gray-400">{row.date}</td>
+                                        <td className="px-8 py-5 text-gray-400">{row.durasi}</td>
                                     </tr>
                                 ))}
                             </tbody>

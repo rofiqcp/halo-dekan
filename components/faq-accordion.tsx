@@ -25,7 +25,12 @@ export function FAQAccordion() {
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
     const toggleFAQ = (index: number) => {
-        setActiveIndex(activeIndex === index ? null : index);
+        // Close all other FAQ items
+        if (activeIndex === index) {
+            setActiveIndex(null);
+        } else {
+            setActiveIndex(index);
+        }
     };
 
     return (
@@ -39,14 +44,14 @@ export function FAQAccordion() {
                 <div className="max-w-4xl mx-auto">
                     <div className="space-y-4">
                         {faqs.map((faq, index) => (
-                            <div key={index} className="faq-item bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+                            <div key={index} className="faq-item bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
                                 <button
                                     onClick={() => toggleFAQ(index)}
-                                    className="faq-question w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
+                                    className="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
                                 >
-                                    <span className="text-lg font-semibold text-corporate-gray pr-4">{faq.question}</span>
+                                    <span className="text-lg font-semibold text-corporate-gray">{faq.question}</span>
                                     <svg
-                                        className={`faq-icon w-6 h-6 text-corporate-blue transition-transform duration-300 flex-shrink-0 ${activeIndex === index ? "rotate-180" : ""}`}
+                                        className={`faq-icon w-6 h-6 text-corporate-blue transition-transform ${activeIndex === index ? "rotate-180" : ""}`}
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
@@ -54,12 +59,8 @@ export function FAQAccordion() {
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
                                     </svg>
                                 </button>
-                                <div 
-                                    className={`faq-answer overflow-hidden transition-all duration-300 ${activeIndex === index ? "max-h-96 opacity-100" : "max-h-0 opacity-0"}`}
-                                >
-                                    <div className="px-6 pb-5 text-gray-700">
-                                        <p>{faq.answer}</p>
-                                    </div>
+                                <div className={`faq-answer px-6 pb-4 text-gray-700 ${activeIndex === index ? "" : "hidden"}`}>
+                                    <p>{faq.answer}</p>
                                 </div>
                             </div>
                         ))}

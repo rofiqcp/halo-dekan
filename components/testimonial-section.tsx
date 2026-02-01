@@ -42,9 +42,9 @@ export function TestimonialSection() {
     useEffect(() => {
         const interval = setInterval(() => {
             nextTestimonial();
-        }, 6000); // Increased to 6 seconds for better readability
+        }, 5000);
         return () => clearInterval(interval);
-    }, [currentIndex]);
+    }, []);
 
     const currentTestimonial = testimonials[currentIndex];
 
@@ -71,7 +71,7 @@ export function TestimonialSection() {
                     <div className="relative">
                         <div className="testimonial-slider overflow-hidden shadow-lg rounded-lg bg-white border border-gray-200">
                             <div
-                                className="testimonial-track flex transition-transform duration-700 ease-in-out"
+                                className="testimonial-track flex transition-transform duration-500 ease-in-out"
                                 style={{ transform: `translateX(-${currentIndex * 100}%)` }}
                             >
                                 {testimonials.map((testimonial) => (

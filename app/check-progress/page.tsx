@@ -1,56 +1,80 @@
-"use client";
-
 import React from "react";
-import { Search, Loader2, ClipboardCheck } from "lucide-react";
+import Image from "next/image";
 
 export default function CheckProgressPage() {
     return (
         <div className="w-full">
-            <div className="bg-corporate-blue text-white py-20">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <h1 className="text-4xl font-extrabold mb-4 uppercase italic">Cek Status Laporan</h1>
-                    <p className="text-blue-100 max-w-2xl mx-auto">
-                        Gunakan nomor tiket yang Anda dapatkan setelah mengirimkan aduan untuk memantau status perkembangan laporan.
-                    </p>
-                </div>
-            </div>
-
-            <div className="max-w-xl mx-auto px-4 py-20">
-                <div className="bg-white rounded-[2.5rem] shadow-2xl border border-gray-50 p-10">
-                    <div className="space-y-8">
-                        <div className="space-y-4">
-                            <label className="text-xs font-black text-gray-400 uppercase tracking-widest px-1">Nomor Tiket / ID Aduan</label>
-                            <div className="relative group">
-                                <input
-                                    type="text"
-                                    placeholder="Contoh: SV-1024-XXXX"
-                                    className="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-blue-50 focus:border-corporate-blue transition-all"
-                                />
-                                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-300 group-focus-within:text-corporate-blue transition-colors">
-                                    <Search className="w-5 h-5" />
-                                </div>
+            {/* Hero Section */}
+            <div className="bg-white py-12 sm:py-16">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="bg-corporate-blue rounded-[2.5rem] p-8 sm:p-12 lg:p-16 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between min-h-[400px]">
+                        {/* Text Content */}
+                        <div className="relative z-10 w-full lg:w-1/2 text-white mb-8 lg:mb-0">
+                            <h1 className="text-4xl sm:text-5xl font-extrabold mb-6">
+                                Ajukan Laporan
+                            </h1>
+                            <p className="text-xl sm:text-2xl font-light italic mb-4">
+                                &quot;Kami Tidak Diam. Saya Pantau Setiap Perkembangan.&quot;
+                            </p>
+                            <div className="flex items-center gap-3">
+                                <span className="w-8 h-0.5 bg-white opacity-60"></span>
+                                <p className="text-sm font-semibold opacity-90">
+                                    Dekan Sekolah Vokasi
+                                </p>
                             </div>
                         </div>
 
-                        <button className="w-full bg-corporate-blue text-white py-4 rounded-2xl font-bold shadow-xl hover:bg-blue-900 transition-all flex items-center justify-center gap-3">
-                            Cek Progress
-                            <Search className="w-4 h-4" />
-                        </button>
-
-                        <div className="pt-8 border-t border-gray-50 text-center">
-                            <p className="text-xs text-gray-400 font-medium">Lupa nomor tiket? Silakan cek email Anda atau hubungi admin.</p>
+                        {/* Image */}
+                        <div className="relative w-full lg:w-[40%] h-[350px] lg:h-[450px] mt-8 lg:mt-0 flex items-end justify-center lg:justify-end">
+                            <div className="relative w-full h-full">
+                                <Image
+                                    src="/images/dekan.jpeg"
+                                    alt="Founder Sekolah Vokasi UNDIP"
+                                    fill
+                                    className="object-contain object-bottom"
+                                    priority
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                {/* Status Preview Placeholder */}
-                <div className="mt-12 space-y-4 opacity-30 animate-pulse pointer-events-none">
-                    <div className="bg-white p-6 rounded-2xl border border-gray-100 flex items-center gap-4">
-                        <div className="w-12 h-12 bg-gray-100 rounded-xl" />
-                        <div className="flex-grow space-y-2">
-                            <div className="w-24 h-3 bg-gray-100 rounded" />
-                            <div className="w-48 h-2 bg-gray-100 rounded" />
+            {/* Form Section */}
+            <div className="bg-white py-12 sm:py-16">
+                <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="text-center mb-10">
+                        <h2 className="text-3xl font-bold text-corporate-gray">Cek Progress Aduan</h2>
+                        <p className="text-gray-600 mt-3">
+                            Masukkan kode laporanmu untuk melihat progresnya. Saya pastikan semua laporan tidak dibiarkan begitu saja.
+                        </p>
+                    </div>
+
+                    <form className="bg-white border border-gray-200 rounded-2xl p-8 sm:p-10">
+                        <div className="space-y-4">
+                            <label className="block text-sm font-semibold text-gray-700">
+                                Nomor Referensi Aduan
+                            </label>
+                            <input
+                                type="text"
+                                placeholder=""
+                                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-corporate-blue focus:ring-1 focus:ring-corporate-blue outline-none transition"
+                            />
                         </div>
+
+                        <button
+                            type="submit"
+                            className="mt-6 w-full bg-corporate-blue text-white py-3 rounded-lg font-bold hover:bg-blue-900 transition-colors"
+                        >
+                            CEK PROGRESS ADUAN
+                        </button>
+                    </form>
+
+                    <div className="mt-8 text-center">
+                        <a href="/" className="inline-flex items-center gap-2 text-corporate-blue hover:underline font-semibold">
+                            ← Kembali ke Beranda
+                        </a>
+                        <p className="mt-4 text-sm text-gray-400">© 2025 Halo Dekan. Semua Hak Dilindungi.</p>
                     </div>
                 </div>
             </div>

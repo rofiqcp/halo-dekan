@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
+import { LayoutShell } from "@/components/layout-shell";
 import Script from "next/script";
 
 export const metadata: Metadata = {
@@ -20,11 +19,7 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body className="bg-corporate-light text-corporate-gray">
-        <Navbar />
-        <main>
-          {children}
-        </main>
-        <Footer />
+        <LayoutShell>{children}</LayoutShell>
         {/* Tawk.to Script */}
         <Script id="tawk-to" strategy="lazyOnload">
           {`

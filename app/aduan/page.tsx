@@ -239,6 +239,7 @@ export default function AduanPage() {
                             </svg>
                             Kembali ke Beranda
                         </a>
+                        <p className="mt-4 text-sm text-gray-400">© 2025 Halo Dekan. Semua Hak Dilindungi.</p>
                     </div>
                 </div>
             </div>
